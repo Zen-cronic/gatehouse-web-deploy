@@ -115,4 +115,7 @@ const metadataById = new Map(
     .filter((record) => catalogIds[record.art])
     .map((record) => [catalogIds[record.art], record]),
 );
-export const catalogFor = (event) => metadataById.get(event.id) || {};
+// Deploy copy: the sample workspace's try-out event gets the studio door poster.
+const sampleEvent = { art: 'door', venue: 'Gatehouse Studio', category: 'Workshops' };
+export const catalogFor = (event) =>
+  metadataById.get(event.id) || (event?.title === 'Studio open house' ? sampleEvent : {});
