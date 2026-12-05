@@ -107,7 +107,12 @@ const linkEvent = (e) => '#/event/' + encodeURIComponent(e.id);
 const loading = (label) => '<p class="loading" role="status">' + esc(label) + '</p>';
 const areaIcon =
   '<svg width="15" height="17" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 8.5C17 14 10 20 10 20S3 14 3 8.5a7 7 0 1 1 14 0Z"/><circle cx="10" cy="8.5" r="2.4"/></svg>';
-const route = () => location.hash.slice(1) || (new URLSearchParams(location.search).has('look') ? '/' : '/home');
+// Deploy copy: the service status page is not offered; its address opens the home page.
+const route = () => {
+  if (/^#\/status(?:[/?]|$)/.test(location.hash))
+    history.replaceState(history.state, '', location.pathname + location.search + '#/home');
+  return location.hash.slice(1) || (new URLSearchParams(location.search).has('look') ? '/' : '/home');
+};
 let leaveLanding;
 let sessionPromise;
 async function req(path, options = {}) {
