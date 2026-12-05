@@ -26,8 +26,9 @@ services:
     repo: https://github.com/Zen-cronic/gatehouse
     branch: main
     autoDeploy: false
-    dockerCommand: >-
-      sh -c "node dist/setup-database.js && node -e \"require('http').createServer((q,s)=>s.end('setup done')).listen(Number(process.env.PORT)||10000)\""
+    # Runs the setup and exits; Render restarts it, and the setup is
+    # idempotent. Suspend the service once "database ready" is logged.
+    dockerCommand: node dist/setup-database.js
     envVars:
       - fromGroup: gatehouse-runtime-db
       - key: DB_USER
