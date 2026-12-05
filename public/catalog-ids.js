@@ -1,16 +1,15 @@
-// Original public listings attest the dedicated preview and its catalog organization.
+// Written by the deploy seed: poster art keyed to the deployed event ids.
 export const originalCatalogIds = Object.freeze({
-  record: '0fb8fd4f-2385-4889-80b1-5d555bc89ed6',
-  press: 'c1901c74-9f7e-40f0-b73d-23c1e775930c',
-  film: 'f66b9fde-a2a5-470c-8f53-c2879b0faed6',
-  paper: '875bf85d-431c-42af-9ef2-881ff4b19378',
+  "record": "5d73b96c-b3a8-476b-a9a5-968277ec051c",
+  "press": "aea8ea4a-00a1-4288-a346-88a0da5e6da5",
+  "film": "36dbfc84-2414-49f4-963a-efdaf1575ffc",
+  "paper": "87d39fe8-276a-4fc3-829f-afea85a4a1eb"
 });
 
-// The preview seed records IDs returned for later listings here.
 const appendedCatalogIds = {
-  "clay": "094739f8-21db-4838-8972-2ab8fa4e4b5d",
-  "supper": "aaf8bde1-781f-4733-b481-eecb71a24248",
-  "stars": "25b67452-60ba-4a46-abf8-94bfc9c0d5f6",
-  "dance": "a8191573-31da-41fc-a96c-0a1b9b80c24a"
+  "clay": "6e016fdc-a6b0-4cf9-8e2d-c5a39d4f87b4",
+  "supper": "3e822e54-a261-49ee-bbd7-281a2ee98f8a",
+  "stars": "a7b9544d-b5c6-465f-bf31-69ec82cd8d7d",
+  "dance": "1c11c13f-2824-4e5d-b9de-d40ed210258e"
 };
 export const catalogIds = Object.freeze({ ...originalCatalogIds, ...appendedCatalogIds });

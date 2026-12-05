@@ -36,7 +36,9 @@ export function rehearsalEvents(sessions) {
     },
     discoverable(events) {
       const rehearsalIds = new Set(list.all().map((row) => row.event_id));
-      return events.filter((event) => !rehearsalIds.has(event.id));
+      // Deploy copy: the registry lives on a disk that a free host wipes on
+      // restart, so also hide the sample workspace's fixed event by title.
+      return events.filter((event) => !rehearsalIds.has(event.id) && event.title !== 'Studio open house');
     },
   };
   registries.set(sessions, registry);
