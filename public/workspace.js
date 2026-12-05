@@ -143,6 +143,16 @@ function authPage(path) {
         signup ? 'Use an existing account' : 'Create an account',
         signup ? '#/login' : '#/signup',
         true,
+      ) +
+      // Deploy copy: the host preview's own try-out forms, offered here too.
+      panel(
+        'Try the demo without an account',
+        '<p>Open a sample organization with its own events, or book a ticket as a guest.</p>' +
+          actions(
+            form('host-demo', hidden('role', 'owner') + button('Explore as a host')),
+            form('host-demo', hidden('role', 'staff') + button('Explore as staff', true)),
+            link('Book as a guest', '#/', true),
+          ),
       ),
   );
 }

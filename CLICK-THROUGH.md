@@ -14,6 +14,7 @@ Paths below are relative to `/api`. `{org}`, `{event}`, `{order}`, `{ticket}` an
 
 3. Sign up and sign in. Open `/#/signup`, then `/#/login`.
    API: `POST /auth/register` and `POST /auth/login` (email, password); `POST /auth/logout` signs out.
+   Without an account: both pages offer "Explore as a host" and "Explore as staff" (each posts to the site's `/local/demo-workspace` with role owner or staff and opens `/#/host/{orgId}` for a new sample organization) and "Book as a guest" (opens `/#/`; booking there uses a guest account).
 
 4. Buy a free ticket. On a free ticket type, choose a quantity and confirm. The ticket then shows in the wallet at `/#/tickets`.
    API: `POST /events/{event}/orders` with `key` (idempotency key) and `items: [{ticket_type_id, quantity}]`; the wallet reads `GET /me/tickets`.
