@@ -19,7 +19,7 @@ import {
   localId,
   label,
 } from './workspace-ui.js';
-const previewReceiver = 'http://host.docker.internal:' + (globalThis.location?.port || '4317') + '/local/demo-webhook';
+const previewReceiver = 'http://host.docker.internal:18480/local/demo-webhook';
 const receiverLabel = (url) =>
   url === previewReceiver ? 'Local test receiver' : 'Connected receiver';
 const roleChoices = [

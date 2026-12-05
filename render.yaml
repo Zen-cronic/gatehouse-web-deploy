@@ -89,5 +89,7 @@ services:
         value: "24"
       - key: GATEHOUSE_API
         value: https://gatehouse-api-tyeo.onrender.com/api
+      - key: INNER_PORT
+        value: "18480"
       - key: PUBLIC_ORIGIN
         value: https://gatehouse-web.onrender.com

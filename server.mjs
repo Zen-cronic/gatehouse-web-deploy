@@ -214,7 +214,7 @@ export function createHandler({ sessions, fetcher = fetch, assetRoot = publicDir
         res.statusCode = 204;
         return res.end();
       }
-      if (req.headers.host !== new URL(origin).host) throw apiError(403, 'forbidden');
+      if (req.headers.host !== '127.0.0.1:18480') throw apiError(403, 'forbidden');
       // Match the raw origin-form target before any WHATWG dot-segment normalization.
       const [path] = req.url.split('?', 1);
       if (
@@ -282,5 +282,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     fileURLToPath(new URL('./.private/sessions.sqlite', import.meta.url)),
   );
   const server = http.createServer(createHandler({ sessions }));
-  server.listen(Number(new URL(origin).port), '127.0.0.1', () => console.log('Gatehouse is open at ' + origin));
+  server.listen(18480, '127.0.0.1', () => console.log('Gatehouse is open at ' + origin));
 }

@@ -1,53 +1,8 @@
-body[data-look] {
-  --deep: #10292b;
-  --deep-end: #062128;
-  --halo: #397c70;
-  --metal: #f3df9a;
-  --paper: #f7f6e9;
-  --ink: #f1f5e9;
-  --bg: #102629;
-  --wash: #203b3c;
-  --rule: #45625e;
-  --muted: #bfd0c7;
-  --accent: #ecdca0;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse at 94% 2%, #28564f 0, transparent 45%),
-    linear-gradient(155deg, #193c3b 0, #10282b 38%, #101f24 84%);
-  min-height: 100vh;
-}
-body[data-look='calendar'] {
-  --bg: #edf1ee;
-  --ink: #102c35;
-  --muted: #415b60;
-  --wash: #d8e8e4;
-  --rule: #bdcdc9;
-  --accent: #115f64;
-  background-image: linear-gradient(135deg, #fcf8ea 0, #e7eeeb 48%, #cbe1df 100%);
-}
-body[data-cover='press'] {
-  --deep: #521a19;
-  --deep-end: #2e141b;
-  --halo: #ac4b39;
-  --metal: #f9dbad;
-}
-body[data-cover='film'] {
-  --deep: #103744;
-  --deep-end: #0e2232;
-  --halo: #507f87;
-  --metal: #f1d89f;
-}
-body[data-cover='paper'] {
-  --deep: #254a3c;
-  --deep-end: #182d2b;
-  --halo: #608c70;
-  --metal: #f3d67e;
-}
 header {
   border-color: var(--rule);
 }
 .wordmark svg {
-  color: var(--accent);
+  color: var(--pink);
 }
 .bar {
   height: 66px;
@@ -87,7 +42,7 @@ header {
   color: var(--bg);
 }
 .poster {
-  background: var(--deep);
+  background: var(--shadow);
 }
 .poster img {
   position: absolute;
@@ -106,11 +61,8 @@ header {
   align-items: stretch;
   overflow: hidden;
   border-radius: 12px;
-  background:
-    radial-gradient(ellipse at 94% 0%, #42685c 0, transparent 56%),
-    linear-gradient(125deg, #12393a, #0d272a 52%, #203d38);
-  color: #f9f4da;
-  border: 1px solid #567468;
+  color: var(--ink);
+  border: 1px solid var(--rule);
 }
 .feature-copy {
   position: relative;
@@ -118,20 +70,6 @@ header {
   padding: 36px 42px;
   grid-template-columns: auto 1fr;
   column-gap: 17px;
-}
-.feature-copy .date,
-.feature-price {
-  color: #f0d98e;
-}
-.feature-copy .venue {
-  color: #d6e3d8;
-}
-.feature .button {
-  color: #182c27;
-  background: #f6e6ae;
-}
-.feature .button:hover {
-  background: #fff3cb;
 }
 .feature h2 {
   font-weight: 730;
@@ -147,20 +85,6 @@ header {
   object-fit: cover;
   object-position: center 54%;
 }
-.feature-copy::before {
-  content: '';
-  z-index: -1;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.13;
-  background: repeating-radial-gradient(
-    ellipse at 125% 140%,
-    transparent 0 21px,
-    #b7d0a0 22px 23px,
-    transparent 24px 32px
-  );
-}
 .feature > .poster:after,
 .detail > .poster:after,
 .calendar-reel:after {
@@ -173,8 +97,8 @@ header {
   background: linear-gradient(
     117deg,
     transparent 22%,
-    rgba(252, 240, 191, 0.38) 43%,
-    rgba(234, 249, 231, 0.13) 50%,
+    rgba(255, 255, 255, 0.38) 43%,
+    rgba(255, 255, 255, 0.13) 50%,
     transparent 68%
   );
   background-size: 180% 100%;
@@ -217,7 +141,7 @@ body[data-look='poster'] .list-head {
 .event-index .price {
   align-self: end;
   margin-bottom: 4px;
-  color: var(--accent);
+  color: var(--pink);
 }
 .event-index .date,
 .calendar-index .date {
@@ -232,10 +156,9 @@ body[data-look='calendar'] .intro {
 .calendar-reel {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(100deg, #163844, #1d4745 57%, #20343b);
-  border-radius: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
   padding: 15px 9px;
-  box-shadow: 0 8px 23px -15px #24545b;
 }
 .calendar-reel::before {
   content: '';
@@ -243,9 +166,9 @@ body[data-look='calendar'] .intro {
   inset: 3px 8px;
   pointer-events: none;
   background:
-    repeating-linear-gradient(to right, #d3dcc9 0 8px, transparent 8px 22px) left top/100% 4px
+    repeating-linear-gradient(to right, var(--muted) 0 8px, transparent 8px 22px) left top/100% 4px
       no-repeat,
-    repeating-linear-gradient(to right, #d3dcc9 0 8px, transparent 8px 22px) left bottom/100% 4px
+    repeating-linear-gradient(to right, var(--muted) 0 8px, transparent 8px 22px) left bottom/100% 4px
       no-repeat;
   opacity: 0.7;
 }
@@ -277,32 +200,12 @@ body[data-look='calendar'] .intro {
 .calendar-index .daybox b {
   font-size: 37px;
 }
-body[data-surface='booking'] {
-  background-image:
-    radial-gradient(ellipse at 24% 8%, var(--halo) 0, transparent 55%),
-    linear-gradient(126deg, var(--deep), var(--deep-end) 67%);
-}
-body[data-look='calendar'][data-surface='booking'] {
-  background-image: linear-gradient(
-    116deg,
-    color-mix(in srgb, var(--halo) 28%, #f5f5e8),
-    #eef2eb 54%,
-    #dce9e5
-  );
-}
-body[data-look='poster'] .button:hover,
-.button:focus-visible {
-  background: var(--accent);
-  color: var(--bg);
-}
 .detail {
   gap: clamp(28px, 5vw, 75px);
 }
 .detail > .poster {
   aspect-ratio: 1.48;
-  border-radius: 10px;
-  border: 1px solid var(--rule);
-  box-shadow: 0 18px 60px -33px var(--halo);
+  border-radius: 1px;
 }
 .details h1 {
   font-size: clamp(44px, 5.5vw, 78px);
@@ -312,21 +215,12 @@ body[data-look='poster'] .button:hover,
   font-size: 24px;
 }
 .details > .date {
-  color: var(--accent);
+  color: var(--pink);
 }
 .details .button,
 .checkout .button,
 .wallet .button {
   border-radius: 5px;
-}
-body[data-look='poster'] .note,
-body[data-look='poster'] .venue,
-body[data-look='poster'] .foot a,
-body[data-look='poster'] .foot small {
-  color: var(--muted);
-}
-body[data-look='poster'] .alert {
-  color: #ffbcac;
 }
 .checkout,
 .wallet {
@@ -346,16 +240,12 @@ body[data-look='poster'] .alert {
 }
 .ticket-slip {
   grid-template-columns: 27% minmax(0, 1fr) 110px;
-  background: linear-gradient(110deg, #faf0d4, #f1ead2 76%, #e6dcbf);
-  color: #18302f;
-  border-radius: 10px;
+  color: var(--ink);
+  border-radius: 3px;
 }
 .ticket-main .date,
 .ticket-stub {
-  color: #28564e;
-}
-.ticket-main > p:last-child {
-  color: #3e5754;
+  color: var(--pink);
 }
 .ticket-stub:before,
 .ticket-stub:after {
@@ -381,7 +271,7 @@ footer {
   padding-block: 26px 35px;
 }
 .foot a:hover {
-  color: var(--accent);
+  color: var(--pink);
 }
 @media (prefers-reduced-motion: no-preference) {
   .feature > .poster:after,
@@ -591,83 +481,6 @@ footer {
   }
 }
 
-/* Colour from the physical sleeve pools around its lit edge and dissipates before the text. */
-body[data-look] {
-  position: relative;
-  isolation: isolate;
-  --cover-image: url('/posters/record.webp');
-}
-body[data-cover='press'] {
-  --cover-image: url('/posters/press.webp');
-}
-body[data-cover='film'],
-body[data-look='calendar'][data-surface='discover'] {
-  --cover-image: url('/posters/film.webp');
-}
-body[data-cover='paper'] {
-  --cover-image: url('/posters/paper.webp');
-}
-.room-light {
-  position: absolute;
-  inset: 0 0 auto;
-  height: clamp(540px, 68vw, 880px);
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 55% 47% at 9% 27%, #8e9471 0%, #446e62 35%, transparent 83%),
-    radial-gradient(ellipse 65% 64% at 92% 12%, #427e70, transparent 84%);
-  mask-image: linear-gradient(to bottom, #000 0 48%, transparent 99%);
-}
-.room-light::before {
-  content: '';
-  position: absolute;
-  inset: -36px;
-  background-image: var(--cover-image);
-  background-size: cover;
-  background-position: 35% 42%;
-  filter: blur(56px) saturate(1.18);
-  opacity: 0.4;
-  mix-blend-mode: soft-light;
-}
-body[data-look='calendar'] .room-light {
-  background:
-    radial-gradient(ellipse 62% 62% at 2% 9%, #e8bc76 0%, #f9dda0 29%, transparent 74%),
-    radial-gradient(ellipse 60% 100% at 105% 22%, #7ab1b1 0%, #a6c9c5 48%, transparent 88%);
-  height: clamp(500px, 65vw, 790px);
-}
-body[data-look='calendar'] .room-light::before {
-  mix-blend-mode: multiply;
-  opacity: 0.15;
-}
-body[data-look='poster'][data-surface='booking'] .room-light {
-  background:
-    radial-gradient(ellipse 66% 64% at 7% 25%, var(--halo) 0%, transparent 84%),
-    linear-gradient(120deg, var(--deep), transparent 75%);
-}
-body[data-look='calendar'][data-surface='booking'] .room-light {
-  background:
-    radial-gradient(
-      ellipse 65% 53% at 8% 12%,
-      color-mix(in srgb, var(--metal) 77%, white),
-      transparent 83%
-    ),
-    radial-gradient(
-      ellipse 59% 76% at 110% 15%,
-      color-mix(in srgb, var(--halo) 58%, #d6e7df),
-      transparent 88%
-    );
-}
-.feature {
-  box-shadow:
-    -17px 3px 54px -25px rgba(218, 201, 131, 0.68),
-    18px 8px 58px -31px rgba(119, 213, 193, 0.81);
-}
-.calendar-reel {
-  box-shadow:
-    -10px 4px 28px -12px rgba(172, 108, 26, 0.71),
-    16px 7px 30px -15px rgba(44, 105, 117, 0.67);
-}
 .film-frames a {
   display: block;
   position: relative;
@@ -675,60 +488,13 @@ body[data-look='calendar'][data-surface='booking'] .room-light {
   border-radius: 3px;
 }
 .film-frames a:focus-visible {
-  outline: 3px solid #fff8d3;
-  outline-offset: -2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
   z-index: 3;
 }
-.film-frames a:focus-visible > .poster {
-  outline: 3px solid #fff8d3;
+.film-frames a:hover > .poster {
+  outline: 3px solid var(--focus);
   outline-offset: -3px;
-}
-body[data-look='poster'] .intro h1,
-body[data-look='poster'] header .wordmark {
-  color: #fffbea;
-}
-@media (max-width: 600px) {
-  .room-light {
-    height: 585px;
-    background:
-      radial-gradient(ellipse 88% 47% at -3% 21%, #858d66 0%, #477367 43%, transparent 90%),
-      radial-gradient(ellipse 88% 65% at 111% 7%, #3b7266, transparent 83%);
-  }
-  body[data-look='calendar'] .room-light {
-    height: 546px;
-    background:
-      radial-gradient(ellipse 78% 64% at -10% 6%, #e4af63 1%, #f7dca0 42%, transparent 88%),
-      radial-gradient(ellipse 97% 80% at 110% 22%, #8ab8b4 3%, #acccc7 46%, transparent 89%);
-  }
-}
-.view-switch {
-  background: var(--bg);
-}
-.view-switch button[aria-pressed='false'] {
-  color: var(--ink);
-}
-body[data-look='poster'] .location,
-body[data-look='poster'][data-surface='booking']
-  :is(.back, .note, .summary small, .details .venue) {
-  color: #f9faee;
-}
-@media (max-width: 600px) {
-  body[data-look='poster'][data-surface='discover'] .room-light {
-    background:
-      radial-gradient(ellipse 96% 49% at -3% 22%, #617557 0%, #3c685f 52%, transparent 91%),
-      radial-gradient(ellipse 88% 65% at 111% 7%, #3b7266, transparent 83%);
-  }
-}
-.filter[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-body[data-look='poster'] .wallet-line :is(.date, .status) {
-  color: #f9faee;
-}
-body[data-look='calendar'][data-surface='booking'] {
-  --muted: #253d40;
 }
 .booking-link {
   margin: 5px 0 0 12px;
@@ -776,9 +542,9 @@ body[data-look='calendar'][data-surface='booking'] {
     background: conic-gradient(
       from var(--groove-angle) at 33% 7%,
       transparent 0deg 62deg,
-      rgba(253, 247, 186, 0.15) 72deg,
-      rgba(255, 249, 199, 0.87) 82deg,
-      rgba(198, 233, 208, 0.38) 88deg,
+      rgba(255, 255, 255, 0.15) 72deg,
+      color-mix(in srgb, var(--ink) 80%, transparent) 82deg,
+      rgba(255, 255, 255, 0.38) 88deg,
       transparent 105deg 360deg
     );
     mask-image: radial-gradient(

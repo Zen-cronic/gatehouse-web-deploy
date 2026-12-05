@@ -4,11 +4,8 @@ import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { accountView, failure, guestTag } from './bridge.mjs';
 
-// Setting: PORT is the local port this site listens on. It always binds to 127.0.0.1.
-export const port = Number(process.env.PORT || 4317);
-if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT must be a port number');
-export const origin = 'http://127.0.0.1:' + port;
-const { host } = new URL(origin);
+export const origin = 'http://127.0.0.1:18480';
+const { host, port } = new URL(origin);
 const day = 86400;
 // Keep neighboring previews from overwriting each other's named cookies.
 // The proof check below provides the actual authentication boundary.

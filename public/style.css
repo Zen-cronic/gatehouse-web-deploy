@@ -11,12 +11,6 @@
   font-display: swap;
 }
 :root {
-  --bg: #fff;
-  --ink: #182321;
-  --muted: #53605b;
-  --rule: #d7dfdb;
-  --wash: #edf4f1;
-  --accent: #135c4e;
   --display: Archivo, sans-serif;
   --body: Atkinson, sans-serif;
 }
@@ -82,7 +76,7 @@ header {
   letter-spacing: -1.5px;
 }
 .wordmark svg {
-  color: var(--accent);
+  color: var(--pink);
 }
 nav {
   display: flex;
@@ -197,7 +191,7 @@ h3 {
 .date {
   font-size: 14px;
   font-weight: 650;
-  color: var(--accent);
+  color: var(--pink);
 }
 .feature h2 {
   font-size: clamp(38px, 4.4vw, 64px);
@@ -265,7 +259,7 @@ h3 {
   color: var(--ink);
 }
 .filter:hover {
-  color: var(--accent);
+  color: var(--pink);
 }
 .listrow {
   display: grid;
@@ -294,7 +288,7 @@ h3 {
   font-weight: 650;
 }
 .listrow:hover h3 {
-  color: var(--accent);
+  color: var(--pink);
 }
 .listrow:hover .poster {
   outline: 1px solid var(--ink);
@@ -331,15 +325,7 @@ footer {
   margin-top: 5px;
 }
 .foot a:hover {
-  color: var(--accent);
-}
-body[data-look='calendar'] {
-  --bg: #f3f6f6;
-  --ink: #142c35;
-  --muted: #465d61;
-  --rule: #c3d0d0;
-  --wash: #deebea;
-  --accent: #135970;
+  color: var(--pink);
 }
 body[data-look='calendar'] .intro {
   padding-bottom: 22px;
@@ -462,7 +448,7 @@ body[data-look='calendar'] .intro {
   font-size: 15px;
 }
 .alert {
-  color: #8a3023;
+  color: var(--pink);
   font-weight: 650;
   margin: 13px 0;
 }
@@ -507,7 +493,7 @@ body[data-look='calendar'] .intro {
 }
 .status {
   font-weight: 600;
-  color: var(--accent);
+  color: var(--pink);
   font-size: 15px;
 }
 .wallet .empty {
@@ -777,7 +763,7 @@ body[data-look='calendar'] .intro {
 }
 .feature-price {
   font-weight: 650;
-  color: var(--accent);
+  color: var(--pink);
   font-size: 16px;
 }
 .ticket-slip {
@@ -813,12 +799,12 @@ body[data-look='calendar'] .intro {
 }
 .ticket-stub {
   position: relative;
-  border-left: 1px dashed #859b95;
+  border-left: 1px dashed var(--line);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--pink);
 }
 .ticket-stub:before,
 .ticket-stub:after {
@@ -930,7 +916,7 @@ body[data-look='calendar'] .intro {
   display: block;
   text-align: left;
   margin: 3px 0 0;
-  color: var(--accent);
+  color: var(--pink);
 }
 .receipt-bottom {
   justify-content: flex-start;

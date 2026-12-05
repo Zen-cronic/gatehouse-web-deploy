@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { catalogIds, originalCatalogIds } from '../public/catalog-ids.js';
 import { catalog } from '../public/catalog.js';
 
-const base = (process.env.GATEHOUSE_API || 'http://127.0.0.1:8080/api').replace(/\/+$/, '');
+const base = 'http://127.0.0.1:18481/api';
 const idFile = new URL('../public/catalog-ids.js', import.meta.url);
 const privateDir = new URL('../.private/', import.meta.url);
 const lockFile = new URL('catalog-seed.lock', privateDir);

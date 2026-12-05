@@ -9,10 +9,9 @@ import { AUTH, DEMO, VISITOR, clearCookie, requireBrowser } from './server-sessi
 
 export { AUTH, DEMO, VISITOR };
 // Dedicated Docker Desktop callback. The demo listener only discards deliveries.
-import { port } from './server-session.mjs';
-export const demoWebhook = 'http://host.docker.internal:' + port + '/local/demo-webhook';
-// Setting: GATEHOUSE_API is the address of the Gatehouse API.
-const api = new URL(process.env.GATEHOUSE_API || 'http://127.0.0.1:8080/api');
+export const demoWebhook = 'http://host.docker.internal:18480/local/demo-webhook';
+// Deploy copy: the API address comes from GATEHOUSE_API.
+const api = new URL(process.env.GATEHOUSE_API || 'http://127.0.0.1:18481/api');
 if (!['http:', 'https:'].includes(api.protocol) || api.username || api.password || api.search || api.hash)
   throw new Error('GATEHOUSE_API must be a plain http or https address');
 const backend = api.href.replace(/\/+$/, '');

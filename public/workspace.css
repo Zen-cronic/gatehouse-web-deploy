@@ -87,13 +87,15 @@
   grid-template-columns: minmax(0, 1fr) minmax(135px, 35%);
   overflow: hidden;
   border-radius: 9px;
-  background: #133b36;
-  color: #fffae8;
+  background: var(--band);
+  color: var(--ink);
   margin-bottom: 28px;
 }
 .desk-hero-copy {
   padding: clamp(19px, 3vw, 36px);
-  align-self: center;
+  display: grid;
+  align-content: center;
+  justify-items: start;
 }
 .desk-hero h2 {
   font:
@@ -106,15 +108,11 @@
   margin: 0 0 16px;
   line-height: 1.42;
 }
-.desk-hero .button {
-  background: #fae9ae;
-  color: #172e26;
-}
 .desk-film {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
-  background: #101e1c;
+  background: var(--shadow);
   padding: 6px;
   align-self: stretch;
   min-height: 160px;
@@ -182,7 +180,7 @@
   border-bottom: 1px solid var(--rule);
 }
 .desk-row[href]:hover .desk-copy strong {
-  color: var(--accent);
+  color: var(--pink);
 }
 .desk-copy {
   min-width: 0;
@@ -249,7 +247,7 @@
   min-height: 44px;
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--bg);
   color: var(--ink);
@@ -287,7 +285,7 @@
   flex-shrink: 0;
 }
 .desk-cover-blank {
-  background: repeating-linear-gradient(140deg, #193d39 0 12px, #26524b 12px 14px);
+  background: repeating-linear-gradient(140deg, var(--bg) 0 12px, var(--wash) 12px 14px);
 }
 .desk-panel details,
 .desk-disclosure {
@@ -372,16 +370,12 @@
   align-items: center;
   gap: 9px;
 }
-body[data-surface='workspace'] .room-light {
-  height: 390px;
-  opacity: 0.57;
-}
 body[data-surface='workspace'] main {
   max-width: 1290px;
 }
 body[data-surface='workspace'] .desk-field :focus-visible,
 .desk-layout :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 @media (max-width: 800px) {

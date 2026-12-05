@@ -1,0 +1,9 @@
+{
+  "allow": [
+    {
+      "rule": "glow",
+      "file": "public/covers.css",
+      "reason": "The operator explicitly requested a visible cover-derived glow and gradient behind each event experience. The ambient colour and cover lighting are checked visually."
+    }
+  ]
+}
