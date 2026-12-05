@@ -1,0 +1,436 @@
+body[data-surface='landing'] main.shell {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  overflow: clip;
+}
+body[data-surface='landing'] .lp {
+  font-family: var(--body);
+  font-size: 18px;
+}
+.lp h1,
+.lp h2,
+.lp h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  color: inherit;
+}
+.lp-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  width: min(100%, 1530px);
+  margin: auto;
+  min-height: clamp(590px, 52vw, 750px);
+  align-items: center;
+}
+.lp-hero-copy {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  width: min(100% - 54px, 590px);
+  padding: 40px 0 58px;
+}
+.lp-hero h1 {
+  font-size: clamp(80px, 8.85vw, 142px);
+  letter-spacing: -0.055em;
+  line-height: 0.83;
+  margin: 0 0 32px;
+}
+.lp-hero h1 span {
+  color: var(--metal);
+}
+.lp-hero-copy p,
+.lp-host-copy p {
+  max-width: 36ch;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.42;
+  margin: 0 0 30px;
+}
+.lp-links,
+.lp-program-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lp-primary,
+.lp-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 6px;
+  padding: 10px 19px;
+  font: 720 15px/1.2 var(--display);
+  text-decoration: none;
+  cursor: pointer;
+}
+.lp-primary {
+  color: #181921;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+.lp-secondary {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.lp-primary:hover,
+.lp-primary:focus-visible {
+  background: var(--paper);
+}
+.lp-secondary:hover,
+.lp-secondary:focus-visible {
+  background: var(--wash);
+}
+.lp-art-stage {
+  --scroll-turn: 0deg;
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 0;
+}
+.lp-machine {
+  width: min(98%, 670px);
+  aspect-ratio: 1;
+  position: relative;
+  container-type: inline-size;
+}
+.lp-table,
+.lp-carrier,
+.lp-disc {
+  position: absolute;
+  inset: 0;
+}
+.lp-table {
+  transform: rotate(var(--scroll-turn));
+}
+.lp-disc {
+  inset: 9%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    repeating-radial-gradient(
+      circle closest-side,
+      transparent 0 3px,
+      #9cacbd42 3.5px,
+      transparent 4px 6px
+    ),
+    conic-gradient(
+      from 45deg,
+      #172030,
+      #465b7b 22deg,
+      #101827 46deg,
+      #172136 111deg,
+      #536580 136deg,
+      #0c1422 154deg,
+      #243144 260deg,
+      #0c1523 307deg,
+      #172030
+    );
+  border: 2px solid #141e30;
+}
+.lp-runout {
+  position: absolute;
+  inset: 26%;
+  border: 1px solid #8593a4;
+  border-radius: 50%;
+}
+.lp-label {
+  position: absolute;
+  inset: 30%;
+  border: 4px solid #ffbd7f;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffbd7f;
+}
+.lp-label {
+  background: #fba575;
+  color: #1c304b;
+  border: 1px solid #f7c994;
+}
+.lp-label svg {
+  position: absolute;
+  width: 42%;
+  height: 42%;
+  left: 29%;
+  top: 8%;
+}
+.lp-label i {
+  position: absolute;
+  inset: 46%;
+  border-radius: 50%;
+  border: 2px solid #1f2634;
+  background: var(--bg);
+}
+.lp-track {
+  --angle: 0deg;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 25.8%;
+  height: 18%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-38.5cqw)
+    rotate(calc(-1 * var(--angle)));
+}
+.lp-track-1 {
+  --angle: 45deg;
+}
+.lp-track-2 {
+  --angle: 90deg;
+}
+.lp-track-3 {
+  --angle: 135deg;
+}
+.lp-track-4 {
+  --angle: 180deg;
+}
+.lp-track-5 {
+  --angle: 225deg;
+}
+.lp-track-6 {
+  --angle: 270deg;
+}
+.lp-track-7 {
+  --angle: 315deg;
+}
+.lp-sleeve {
+  height: 100%;
+  width: 100%;
+  border: 2px solid var(--feature-edge);
+  border-radius: 3px;
+  background: #1b2430;
+  overflow: hidden;
+  transform: rotate(calc(-1 * var(--scroll-turn)));
+}
+.lp-sleeve img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp-art-meta {
+  position: absolute;
+  bottom: 12px;
+  inset-inline: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lp-feature-link {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  align-content: center;
+  padding: 2px 0;
+}
+.lp-feature-link strong {
+  font: 750 19px/1.08 var(--display);
+  letter-spacing: -0.035em;
+}
+.lp-feature-link small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.lp-feature-link:hover strong {
+  color: var(--metal);
+}
+.lp-program {
+  padding: clamp(30px, 5vw, 74px) max(28px, calc((100% - 1240px) / 2));
+  border-block: 1px solid var(--rule);
+  background: var(--deep-end);
+}
+.lp-program-head {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.lp-program h2,
+.lp-host h2 {
+  font-size: clamp(39px, 5.4vw, 76px);
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  margin: 0;
+}
+.lp-agenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 36px;
+}
+.lp-entry {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 2px;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+}
+.lp-entry:focus-visible,
+.lp a:focus-visible,
+.lp button:focus-visible {
+  outline: 3px solid var(--metal);
+  outline-offset: 3px;
+}
+.lp-entry:hover,
+.lp-entry:focus-visible {
+  background: var(--wash);
+}
+.lp-entry img {
+  width: clamp(76px, 9vw, 130px);
+  height: auto;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.lp-entry h3 {
+  font-size: clamp(19px, 2.15vw, 31px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 3px 0;
+}
+.lp-entry small,
+.lp-entry p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.lp-host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  color: var(--ink);
+  background: var(--deep);
+}
+.lp-host > div:first-child {
+  min-height: 340px;
+  position: relative;
+}
+.lp-host img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp-host-copy {
+  align-self: center;
+  padding: clamp(35px, 6vw, 86px);
+}
+.lp-host-copy p {
+  margin: 18px 0 23px;
+}
+@media (max-width: 850px) {
+  body[data-surface='landing'] main.shell {
+    width: 100%;
+  }
+  .lp-hero {
+    min-height: 490px;
+  }
+  .lp-hero-copy {
+    width: calc(100% - 28px);
+  }
+  .lp-hero h1 {
+    font-size: clamp(65px, 9.4vw, 90px);
+  }
+  .lp-agenda {
+    column-gap: 17px;
+  }
+}
+@media (max-width: 650px) {
+  .lp-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .lp-hero-copy {
+    width: calc(100% - 40px);
+    justify-self: center;
+    padding: 40px 0 0;
+  }
+  .lp-hero h1 {
+    font-size: clamp(68px, 15vw, 96px);
+    margin: 0 0 18px;
+  }
+  .lp-hero-copy p {
+    max-width: 36ch;
+    font-size: 17px;
+    line-height: 1.35;
+    margin-bottom: 17px;
+  }
+  .lp-art-stage {
+    margin: 12px 0 0;
+    padding-bottom: 61px;
+  }
+  .lp-art-meta {
+    inset-inline: 20px;
+    bottom: 7px;
+  }
+  .lp-machine {
+    width: min(84%, 405px);
+  }
+  .lp-program {
+    padding: 31px 20px;
+  }
+  .lp-program-head {
+    align-items: start;
+    gap: 13px;
+  }
+  .lp-program h2 {
+    font-size: 38px;
+  }
+  .lp-agenda {
+    grid-template-columns: 1fr;
+  }
+  .lp-entry {
+    padding: 12px 0;
+    gap: 11px;
+  }
+  .lp-entry img {
+    width: 82px;
+  }
+  .lp-entry small,
+  .lp-entry p {
+    font-size: 13px;
+  }
+  .lp-host {
+    grid-template-columns: 1fr;
+  }
+  .lp-host > div:first-child {
+    min-height: 175px;
+  }
+  .lp-host-copy {
+    padding: 28px 20px 34px;
+  }
+  .lp-host h2 {
+    font-size: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-sleeve,
+  .lp-table {
+    transform: none !important;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-host img {
+      animation: lp-print-reveal 1s linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes lp-print-reveal {
+      from {
+        clip-path: inset(0 7% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+  }
+}

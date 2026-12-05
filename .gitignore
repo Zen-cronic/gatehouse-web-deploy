@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+.cache/
+.env
+.env.*
+.private/
+*.sqlite*
+*.log
+playwright/.auth/
+e2e-artifacts/
+
+# Locally generated screen recordings and design review notes
+previews/
+preview-status.md

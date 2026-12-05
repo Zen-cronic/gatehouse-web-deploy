@@ -1,0 +1,155 @@
+/* The poster treatment keeps its ink, paper and stage light on every route. */
+:root {
+  --brand-night: #111828;
+  --brand-ink: #fff5e9;
+  --brand-tangerine: #ff9c68;
+  --brand-secondary: #e0d5ca;
+  --brand-rule: #657083;
+}
+body[data-look='poster'][data-surface],
+body[data-look][data-surface='landing'] {
+  --bg: var(--brand-night);
+  --wash: #26344b;
+  --ink: var(--brand-ink);
+  --muted: var(--brand-secondary);
+  --rule: var(--brand-rule);
+  --accent: var(--brand-tangerine);
+  --deep: #152643;
+  --deep-end: #111723;
+  --halo: #3b5481;
+  --metal: #ffba83;
+  --paper: #fff0da;
+  --stage: #764330;
+  --spot: #334e78;
+  --feature: #1f3353;
+  --feature-edge: #475b71;
+  color: var(--ink);
+  background: linear-gradient(165deg, var(--deep), var(--bg) 43%, var(--deep-end) 90%);
+
+  .room-light {
+    height: clamp(530px, 61vw, 850px);
+    background:
+      radial-gradient(ellipse 68% 65% at 15% 15%, var(--spot), transparent 83%),
+      radial-gradient(ellipse 62% 70% at 101% 17%, var(--stage), transparent 82%);
+  }
+  .room-light::before {
+    filter: grayscale(1) blur(50px);
+    opacity: 0.22;
+  }
+  .feature {
+    background: linear-gradient(118deg, var(--deep) 30%, var(--feature) 64%, var(--deep) 100%);
+    color: var(--ink);
+    border-color: var(--feature-edge);
+    box-shadow:
+      -12px 8px 52px -30px var(--spot),
+      13px 7px 54px -30px var(--stage);
+  }
+  .feature-copy::before {
+    opacity: 0.23;
+    background: repeating-radial-gradient(
+      ellipse at 120% 134%,
+      transparent 0 24px,
+      var(--metal) 25px,
+      transparent 26px 37px
+    );
+  }
+  :is(.feature-copy .date, .feature-price, .date, .price) {
+    color: var(--metal);
+  }
+  :is(.note, .venue, .feature-copy .venue, .foot a, .foot small) {
+    color: var(--muted);
+  }
+  :is(.location, .intro h1, .wordmark, .wallet-line .status, .wallet-line .date) {
+    color: var(--ink);
+  }
+  :is(.feature .button, .button:not(.secondary), .desk-hero .button) {
+    background: var(--accent);
+    color: #181921;
+    border-color: var(--accent);
+  }
+  .button.secondary,
+  .booking-link {
+    color: var(--ink);
+    background: var(--bg);
+    border-color: var(--rule);
+  }
+  .button:not(:disabled):hover {
+    background: var(--paper);
+    color: #201d20;
+  }
+  .button:focus-visible {
+    color: #201d20;
+    background: var(--paper);
+    outline: 3px solid var(--metal);
+    outline-offset: 4px;
+  }
+  :is(.filter, .view-switch button)[aria-pressed='true'] {
+    background: var(--paper);
+    color: #171b24;
+  }
+  .view-switch {
+    background: var(--deep-end);
+    border-color: var(--rule);
+  }
+  .desk-hero,
+  .desk-film {
+    background: var(--feature);
+    color: var(--ink);
+  }
+  .desk-cover-blank {
+    background: repeating-linear-gradient(
+      140deg,
+      var(--wash) 0 12px,
+      var(--feature-edge) 12px 14px
+    );
+  }
+  .ticket-slip {
+    background: linear-gradient(110deg, #fff2dc, #f2e2ca);
+    color: #1f2937;
+  }
+  .ticket-slip :is(.date, .ticket-stub, .venue) {
+    color: #4c403b;
+  }
+  .ticket-slip .ticket-main p {
+    color: #41454c;
+  }
+  .foot,
+  header {
+    border-color: var(--rule);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-look='poster'] :is(.feature, .detail) > .poster[data-cover='record']:after {
+    background: conic-gradient(
+      from var(--groove-angle) at 33% 7%,
+      transparent 0deg 62deg,
+      rgba(255, 188, 128, 0.17) 72deg,
+      rgba(255, 225, 174, 0.87) 82deg,
+      rgba(255, 155, 101, 0.34) 88deg,
+      transparent 105deg 360deg
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-look='poster'] .filters {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 2px;
+  }
+}
+
+/* Carry the Gatehouse masthead and footer across the light calendar pages. */
+body[data-look='calendar'] :is(header, footer) {
+  --ink: var(--brand-ink);
+  --muted: var(--brand-secondary);
+  --accent: var(--brand-tangerine);
+  background: var(--brand-night);
+  border-color: var(--brand-rule);
+  color: var(--ink);
+}
+body[data-look='calendar'] :is(header, footer) a:focus-visible {
+  outline: 3px solid var(--brand-tangerine);
+  outline-offset: 3px;
+}
