@@ -87,4 +87,6 @@ services:
       - key: NODE_VERSION
         value: "24"
       - key: GATEHOUSE_API
-        value: https://gatehouse-api.onrender.com/api
+        value: https://gatehouse-api-tyeo.onrender.com/api
+      - key: PUBLIC_ORIGIN
+        value: https://gatehouse-web.onrender.com
