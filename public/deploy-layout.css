@@ -1,0 +1,11 @@
+/* Deploy copy only: the page fills the window, so the footer sits at the
+   bottom of short pages and after the content on long ones. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body > main {
+  flex: 1 0 auto;
+}
