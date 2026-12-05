@@ -32,7 +32,7 @@ services:
     envVars:
       - fromGroup: gatehouse-runtime-db
       - key: DB_USER
-        value: gatehouse_app
+        value: gatehouse_app_v2
       - key: DB_HOST
         fromDatabase: { name: gatehouse-db, property: host }
       - key: DB_PORT
@@ -58,7 +58,7 @@ services:
       - key: APP_KEY
         generateValue: true
       - key: DB_USER
-        value: gatehouse_app
+        value: gatehouse_app_v2
       - key: DB_HOST
         fromDatabase: { name: gatehouse-db, property: host }
       - key: DB_PORT
