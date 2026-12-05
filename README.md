@@ -1,5 +1,8 @@
 # Gatehouse Tickets
 
+Click-through of the live demo, with the API endpoint behind each step: [CLICK-THROUGH.md](CLICK-THROUGH.md). The API itself, the graded submission, is https://github.com/Zen-cronic/gatehouse.
+
+
 Browse Toronto events in Poster or Calendar view, reserve admission, confirm a test payment and reopen a ticket at the door. Hosts can manage events, teams, attendees, check-in, refunds and webhook subscriptions from the same site.
 
 ## Run the preview
