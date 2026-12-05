@@ -115,7 +115,33 @@ const metadataById = new Map(
     .filter((record) => catalogIds[record.art])
     .map((record) => [catalogIds[record.art], record]),
 );
-// Deploy copy: the sample workspace's try-out event gets the studio door poster.
-const sampleEvent = { art: 'door', venue: 'Gatehouse Studio', category: 'Workshops' };
-export const catalogFor = (event) =>
-  metadataById.get(event.id) || (event?.title === 'Studio open house' ? sampleEvent : {});
+export const catalogFor = (event) => metadataById.get(event.id) || {};
+
+// Art direction for the preview's original run of identically titled open houses.
+// A direct link resolves the same cover as the event list, regardless of sort order.
+const studioCovers = new Map([
+  ['46fd52e8-9920-465e-afec-db73a3952135', 'studio-letterpress'],
+  ['0615c449-a7b9-4b2d-a055-4af37b3e1b43', 'studio-darkroom'],
+  ['896de2c1-723c-4dfb-bd04-34a972766da4', 'studio-ceramics'],
+  ['a60f8e83-8b99-4833-a740-c07479f20b57', 'studio-weaving'],
+  ['60251cfb-6b41-4bc8-8b5e-2d5751769ef5', 'studio-jewellery'],
+  ['4ebf9018-b211-447a-92b4-9d699b8b5b7e', 'studio-stained-glass'],
+  ['41b6580d-07f1-4aed-b10c-f24f3d77d1a2', 'studio-drawing'],
+  ['fb7fd468-3847-48d8-8d64-dadd15b37fda', 'studio-bookbinding'],
+  ['3a745353-ed62-4e20-af87-83be0fb8c82d', 'studio-textile-dyeing'],
+  ['851ab695-ab46-4a48-b059-838de938330e', 'studio-screen-print'],
+  ['4990c89c-d320-4839-95ca-67c5f826096b', 'studio-woodworking'],
+  ['cf6f0503-ad87-4665-ad48-7cc045c339fd', 'studio-print-room'],
+  ['0f133aae-80c5-4711-84a6-b5720ad651f5', 'studio-ceramics'],
+  ['63e98191-636a-43a8-8ae6-39b396b5e8b3', 'studio-screen-print'],
+  ['144d4bbb-27eb-46e2-a31e-45d69b91344b', 'studio-print-room'],
+  ['c9975beb-cc63-44af-aa29-16494bb35552', 'studio-weaving'],
+  ['883701c4-1895-48a1-be9c-829f306538dd', 'studio-print-room'],
+]);
+
+export function posterArtFor(event) {
+  // Deploy copy: a try-out "Studio open house" created on this host has no
+  // listed id, so it gets the print-room studio cover instead of the stripes.
+  return catalogFor(event).art ?? (event.cover_url ? undefined
+    : studioCovers.get(event.id) ?? (event.title === 'Studio open house' ? 'studio-print-room' : undefined));
+}

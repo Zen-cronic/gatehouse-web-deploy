@@ -102,12 +102,7 @@ async function liveSmoke(size, width, height) {
       await p.locator('.lp-entry h3').allTextContents(),
       eligible.map((e) => e.title),
     );
-    if (eligible.length)
-      assert.equal(
-        await p.locator('.lp-feature-link strong').textContent(),
-        eligible[0].title,
-      );
-    else assert.equal(await p.locator('.lp-feature-link').count(), 0);
+    assert.equal(await p.locator('.lp-art-stage a').count(), 0);
     await snap(p, 'landing-graphite-' + size);
     await p.locator('.lp-program').scrollIntoViewIfNeeded();
     await p.screenshot({
@@ -158,12 +153,8 @@ try {
       .locator('.lp-sleeve img')
       .evaluateAll((xs) => xs.map((x) => x.getAttribute('src')));
     assert.equal(new Set(photos).size, 8);
-    const featured = p.locator('.lp-feature-link');
-    assert.equal(
-      await featured.getAttribute('href'),
-      await p.locator('.lp-entry').first().getAttribute('href'),
-    );
-    assert.match(await featured.innerText(), /Side A, Side B/);
+    const featured = p.locator('.lp-entry').first();
+    assert.match(await featured.locator('h3').innerText(), /Side A, Side B/);
     assert.match(await featured.locator('small').innerText(), /Dec/);
     assert.equal(await p.getByRole('button', { name: /animation/i }).count(), 0);
     const style = () =>
@@ -260,7 +251,7 @@ try {
   await expiry.locator('.lp-entry').first().waitFor();
   assert.equal(await expiry.locator('.lp-entry').count(), 2);
   assert.match(
-    await expiry.locator('.lp-feature-link small').innerText(),
+    await expiry.locator('.lp-entry small').first().innerText(),
     /3:59 p.m. UTC/i,
   );
   assert.match(
@@ -271,23 +262,20 @@ try {
     await expiry.locator('.lp-entry small').last().innerText(),
     /UTC/,
   );
-  await expiry.locator('.lp-feature-link').focus();
+  await expiry.locator('.lp-entry').first().focus();
   await expiry.clock.fastForward(61000);
-  assert.equal(
-    await expiry.locator('.lp-feature-link strong').innerText(),
-    succession[1].title,
-  );
   assert.deepEqual(await expiry.locator('.lp-entry h3').allTextContents(), [
     succession[1].title,
   ]);
   assert.ok(
     await expiry
-      .locator('.lp-feature-link')
+      .locator('.lp-entry').first()
       .evaluate((el) => el === document.activeElement),
   );
   await expiry.clock.fastForward(61000);
-  assert.equal(await expiry.locator('.lp-feature-link').count(), 0);
-  await expiry.getByRole('link', { name: 'Browse all events' }).waitFor();
+  assert.equal(await expiry.locator('.lp-entry').count(), 0);
+  assert.ok(await expiry.getByRole('link', { name: 'Browse all events' })
+    .evaluate((el) => el === document.activeElement));
   await expiry.close();
   const offline = await browser.newPage();
   let reads = 0;
@@ -317,7 +305,7 @@ try {
   assert.equal(reads, 4);
   await offline.close();
   console.log(
-    'PASS deterministic expiry, hero succession, labelled UTC alongside local time, empty schedule, and two failed keyboard retries followed by success.',
+    'PASS deterministic expiry, agenda focus after expiry, labelled UTC alongside local time, empty schedule, and two failed keyboard retries followed by success.',
   );
 } finally {
   await browser.close();

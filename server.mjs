@@ -60,6 +60,7 @@ const types = {
   woff: 'font/woff',
   avif: 'image/avif',
   mp4: 'video/mp4',
+  mp3: 'audio/mpeg',
 };
 const eventView = (e) =>
   pickFields(e, [

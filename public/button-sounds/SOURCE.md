@@ -1,0 +1,3 @@
+The seven Hi75 Soft samples are from Josh W. Comeau’s Button Sounds. Each clip contains a press and its matching release recorded on a Leobog Hi75 keyboard. The samples were cut from the original sprite and raised by 4 dB for clear, short interface feedback. The accompanying MIT license covers the recordings.
+
+[Original recording](https://github.com/joshwcomeau/button-sounds/blob/0bd72bd34e58ad6a7f2c1d4f2e42102b6bc62802/package/assets/hi75-soft.mp3) · [Raw audio documentation](https://github.com/joshwcomeau/button-sounds/blob/0bd72bd34e58ad6a7f2c1d4f2e42102b6bc62802/docs/raw-audio-files.md) · [License](https://github.com/joshwcomeau/button-sounds/blob/0bd72bd34e58ad6a7f2c1d4f2e42102b6bc62802/LICENSE)

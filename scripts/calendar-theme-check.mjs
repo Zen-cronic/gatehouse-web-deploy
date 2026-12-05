@@ -77,6 +77,9 @@ async function fixtures(route) {
     }];
     return route.fulfill({ json: { event: events[index], tickets } });
   }
+  if (/^\/button-sounds\/hi75-soft-[1-7]\.mp3$/.test(path)) {
+    return route.fulfill({ path: fileURLToPath(new URL(path.slice(1), assets)), contentType: 'audio/mpeg' });
+  }
   const file = path === '/' ? 'index.html' : path.slice(1);
   assert.match(file, /^(?:[\w-]+\.(?:html|css|js|png)|fonts\/[\w-]+\.(?:ttf|woff2)|posters\/[\w-]+\.webp)$/);
   return route.fulfill({ path: fileURLToPath(new URL(file, assets)) });

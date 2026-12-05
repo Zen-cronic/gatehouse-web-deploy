@@ -13,7 +13,7 @@ import {
   clearDraft,
   eventDate, hasDraft, paymentState, reconcilePayment, submitOrderAction,
 } from './booking.js';
-import { catalogFor as metaFor } from './catalog.js';
+import { catalogFor as metaFor, posterArtFor } from './catalog.js';
 import { drawArt } from './art.js';
 const main = document.querySelector('main');
 const readLook = () =>
@@ -85,7 +85,7 @@ const time = (e) => date(e, { hour: 'numeric', minute: '2-digit' });
 const venue = (e) => metaFor(e).venue || 'Venue to be announced';
 const place = (e) => [venue(e), metaFor(e).area].filter(Boolean).join(', ');
 function poster(event) {
-  const art = metaFor(event).art;
+  const art = posterArtFor(event);
   const image = event.cover_url
     ? '<img src="/local/api/events/' +
       encodeURIComponent(event.id) +
@@ -159,6 +159,7 @@ function render(html) {
     ? 'discover'
     : 'booking';
   main.removeAttribute('aria-busy');
+  main.inert = false;
   void drawArt();
 }
 function errMsg(err) {
@@ -768,7 +769,17 @@ function wallet(data) {
     '</section>'
   );
 }
-async function navigate(focus = false) {
+let renderedRoute;
+let visibleScrollEntry;
+const scrollPositions = new Map();
+const scrollEntry = () => window.navigation?.currentEntry?.key || location.href;
+window.addEventListener('scroll', () => {
+  if (!main.inert && visibleScrollEntry === scrollEntry()) {
+    scrollPositions.set(visibleScrollEntry, window.scrollY);
+  }
+}, { passive: true });
+
+async function navigate(focus = false, scrollY = 0) {
   leaveLanding?.();
   leaveLanding = undefined;
   clearTimeout(deadlineTimer);
@@ -776,8 +787,15 @@ async function navigate(focus = false) {
   pageActor = null;
   const gen = ++generation,
     path = route();
+  // Only public views may stay on screen while the destination loads. Removing a
+  // protected view also disconnects any pending updates to entry codes or host forms.
+  const retainView = renderedRoute === '/home' || renderedRoute === '/' ||
+    /^\/event\/[\w-]+$/.test(renderedRoute);
+  renderedRoute = path;
+  visibleScrollEntry = undefined;
   main.setAttribute('aria-busy', 'true');
-  main.innerHTML = loading('Loading…');
+  main.inert = true;
+  if (inFlight || !retainView) main.innerHTML = loading('Loading…');
   document.querySelectorAll('[data-nav]').forEach((a) => {
     if (
       path !== '/home' && a.dataset.nav ===
@@ -799,6 +817,7 @@ async function navigate(focus = false) {
       main.innerHTML = landingPage();
       document.body.dataset.surface = 'landing';
       main.removeAttribute('aria-busy');
+      main.inert = false;
       leaveLanding = enhanceLanding(main, () => req('events'));
     } else if (
       /^\/(?:login|signup|account|orders|queue|seats|ticket|host|status|organization)(?:\/|$)/.test(
@@ -902,8 +921,9 @@ async function navigate(focus = false) {
     showError(err);
   }
   document.title = (main.querySelector('h1')?.textContent || 'Events') + ' | Gatehouse';
+  visibleScrollEntry = scrollEntry();
   if (focus) {
-    window.scrollTo(0, 0);
+    window.scrollTo(0, scrollY);
     main.focus({ preventScroll: true });
   }
 }
@@ -930,6 +950,7 @@ main.addEventListener('click', async (ev) => {
       button.textContent = 'Show entry codes';
       return;
     }
+    const codeView = generation;
     const group = button.dataset.groupEvent;
     const orderId = group ? button.dataset.groupOrder : currentOrder?.id;
     if (!group && !orderId) return;
@@ -947,7 +968,7 @@ main.addEventListener('click', async (ev) => {
               (t.order_id || '') === orderId
             : t.order_id === orderId),
       );
-      if (!button.isConnected) return;
+      if (!button.isConnected || codeView !== generation) return;
       target.innerHTML = tickets.length
         ? tickets
             .map(
@@ -963,7 +984,7 @@ main.addEventListener('click', async (ev) => {
       button.setAttribute('aria-expanded', 'true');
       button.textContent = 'Hide entry codes';
     } catch {
-      if (button.isConnected) target.textContent = 'Entry codes could not load. Try again.';
+      if (button.isConnected && codeView === generation) target.textContent = 'Entry codes could not load. Try again.';
     } finally {
       button.disabled = false;
     }
@@ -980,7 +1001,9 @@ main.addEventListener('click', async (ev) => {
     if (look !== mode) {
       const url = new URL(location.href);
       url.searchParams.set('look', mode);
+      scrollPositions.set(scrollEntry(), window.scrollY);
       history.pushState(null, '', url);
+      visibleScrollEntry = scrollEntry();
       look = mode;
       applyLook();
       discover();
@@ -1257,19 +1280,52 @@ main.addEventListener('click', async (ev) => {
     });
   }
 });
+// Hash-only links already use browser history within the current document.
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.('a[href]');
+  if (!link || link.hasAttribute('download') ||
+      (link.target && link.target !== '_self')) return;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || url.pathname !== '/' ||
+      (url.hash && !url.hash.startsWith('#/'))) return;
+  if (url.href !== location.href && !main.inert) {
+    history.replaceState({ ...history.state, gatehouseScroll: window.scrollY }, '');
+  }
+  if (link.getAttribute('href').startsWith('#')) return;
+  event.preventDefault();
+  if (url.href === location.href) return;
+  history.pushState(null, '', url);
+  look = readLook();
+  applyLook();
+  selected = 'All';
+  reelPage = 0;
+  void navigate(true);
+});
 document.querySelector('.skip').addEventListener('click', (event) => {
   event.preventDefault();
   main.focus();
   main.scrollIntoView({ block: 'start' });
 });
-window.addEventListener('popstate', () => {
+let restoredHref;
+function restoreNavigation(event) {
   const mode = readLook();
-  if (mode !== look) {
-    look = mode;
-    applyLook();
-    if (route() === '/') discover();
+  const layoutChanged = mode !== look;
+  look = mode;
+  if (layoutChanged) applyLook();
+  restoredHref = undefined;
+  const scrollY = scrollPositions.get(scrollEntry()) ?? event.state?.gatehouseScroll;
+  if (route() !== renderedRoute) {
+    restoredHref = location.href;
+    void navigate(true, Number.isFinite(scrollY) ? scrollY : 0);
+  } else if (layoutChanged && route() === '/' && !main.inert) {
+    visibleScrollEntry = scrollEntry();
+    discover();
+    if (Number.isFinite(scrollY)) window.scrollTo(0, scrollY);
   }
-});
+}
+window.addEventListener('popstate', restoreNavigation);
 window.addEventListener('gatehouse-render', () => void navigate(true));
 const accountVersionKey = 'gatehouse.account-change';
 let seenAccountVersion = savedValue(accountVersionKey);
@@ -1291,6 +1347,8 @@ function clearIdentity() {
 function syncIdentity() {
   if (savedValue(accountVersionKey) === seenAccountVersion) return;
   clearIdentity();
+  // Remove the previous account’s tickets, entry codes and host data immediately.
+  main.innerHTML = loading('Loading…');
   void navigate(true);
 }
 window.addEventListener('gatehouse-account', syncIdentity);
@@ -1314,6 +1372,8 @@ if (accountLink && savedValue('gatehouse.account') === 'signed-in') {
   accountLink.href = '#/account';
 }
 window.addEventListener('hashchange', () => {
-  void navigate(true);
+  // Browsers may report the same traversal through both events.
+  if (!restoredHref || restoredHref !== location.href) void navigate(true);
+  restoredHref = undefined;
 });
 void navigate();

@@ -128,13 +128,13 @@ export const row = (title, description, aside = '', href) =>
   (href ? 'a' : 'div') +
   '>';
 export const localId = (v) => encodeURIComponent(v);
-import { catalogFor } from './catalog.js';
+import { posterArtFor } from './catalog.js';
 export function cover(e, fallback = false) {
-  const original = catalogFor(e).art;
+  const art = posterArtFor(e);
   const url = e.cover_url
     ? '/local/api/events/' + localId(e.id) + '/cover'
-    : original
-      ? '/posters/' + original + '.webp'
+    : art
+      ? '/posters/' + art + '.webp'
       : '';
   return url
     ? '<img class="desk-cover" src="' + h(url) + '" alt="" loading="lazy">'

@@ -3,8 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { Readable, Writable } from 'node:stream';
 import test from 'node:test';
-import { catalog, catalogFor } from '../public/catalog.js';
+import { catalog, catalogFor, posterArtFor } from '../public/catalog.js';
 import { originalCatalogIds } from '../public/catalog-ids.js';
+import { cover } from '../public/workspace-ui.js';
 import { rehearsalEvents } from '../catalog-discovery.mjs';
 import { demoHandler } from '../demo-workspace.mjs';
 import { createHandler } from '../server.mjs';
@@ -12,6 +13,22 @@ import { DEMO, SessionStore } from '../server-session.mjs';
 import { applyCatalogSeed, planCatalogSeed, previewApi } from '../scripts/seed.mjs';
 
 const catalogRows = catalog.filter((event) => !Object.hasOwn(originalCatalogIds, event.art));
+
+test('studio listings keep a stable cover across views and preserve organizer uploads', () => {
+  const event = { id: '46fd52e8-9920-465e-afec-db73a3952135', title: 'Studio open house' };
+  assert.equal(posterArtFor(event), 'studio-letterpress');
+  assert.equal(posterArtFor({ ...event, ticket_types: [] }), posterArtFor(event));
+  assert.equal(posterArtFor({ ...event, cover_url: '/cover' }), undefined);
+  const printRoom = { id: '883701c4-1895-48a1-be9c-829f306538dd', title: 'Print room walk-through' };
+  assert.equal(posterArtFor(printRoom), 'studio-print-room');
+  assert.equal(posterArtFor({ ...event, id: randomUUID() }), undefined);
+  assert.equal(posterArtFor({ ...printRoom, id: randomUUID() }), undefined);
+  assert.equal(posterArtFor({ ...event, id: originalCatalogIds.record }), 'record');
+  assert.ok(cover(event).includes('src="/posters/studio-letterpress.webp"'));
+  assert.ok(cover({ ...event, cover_url: '/cover' }).includes('src="/local/api/events/' + event.id + '/cover"'));
+  assert.equal(cover({ ...event, id: randomUUID() }), '');
+});
+
 const earlierRehearsals = [
   'a87322bb-db62-439d-9289-5bbda1e9d33d',
   '0d808cb3-49c4-4049-b4ff-c96c1c6bd063',

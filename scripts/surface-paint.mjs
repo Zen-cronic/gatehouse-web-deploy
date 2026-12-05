@@ -6,7 +6,7 @@ import { catalogIds } from '../public/catalog-ids.js';
 const room = '.room-light';
 const pages = [
   { name: 'landing', route: '#/home', ready: '.lp-entry', fields: ['.lp-hero'],
-    labels: ['.lp-hero-copy p', '.lp-hero h1 span', '.lp-feature-link small', '.lp-primary'] },
+    labels: ['.lp-hero-copy p', '.lp-hero h1 span', '.lp-entry small', '.lp-primary'] },
   { name: 'poster', route: '?look=poster#/', ready: '.feature', fields: [room, '.feature-copy'],
     labels: ['.intro h1', '.feature-copy .date', '.feature-price', '.feature-button'] },
   { name: 'calendar', route: '?look=calendar#/', ready: '.calendar-index .listrow', fields: [room, '.calendar-reel'],

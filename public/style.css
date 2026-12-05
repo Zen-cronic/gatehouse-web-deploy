@@ -294,6 +294,21 @@ h3 {
   outline: 1px solid var(--ink);
   outline-offset: -1px;
 }
+/* Keep the previous view in place while the next route fetches its data. */
+main[aria-busy='true']::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--pink);
+  z-index: 12;
+  pointer-events: none;
+  animation: route-progress 180ms step-end backwards;
+}
+@keyframes route-progress {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .empty,
 .loading {
   padding: 44px 0;

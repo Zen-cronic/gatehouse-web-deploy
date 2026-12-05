@@ -20,8 +20,7 @@ body[data-surface='landing'] .lp {
   isolation: isolate;
   display: grid;
   grid-template-columns: 0.96fr 1.04fr;
-  width: min(100%, 1530px);
-  margin: auto;
+  padding-inline: max(0px, calc((100% - 1530px) / 2));
   min-height: clamp(590px, 52vw, 750px);
   align-items: center;
   border-bottom: 2px dashed var(--line);
@@ -43,7 +42,7 @@ body[data-surface='landing'] .lp {
   color: var(--pink);
 }
 .lp-hero-copy p,
-.lp-host-copy p {
+.lp-host p {
   max-width: 36ch;
   font-size: clamp(18px, 1.55vw, 23px);
   line-height: 1.42;
@@ -114,10 +113,34 @@ body[data-surface='landing'] .lp {
   inset: 9%;
   border-radius: 50%;
   overflow: hidden;
-  background: repeating-radial-gradient(
-    circle closest-side, #141415 0 3px, #333335 3.5px, #141415 4.5px 6px
-  );
+  background:
+    conic-gradient(from 28deg, transparent 0deg 32deg, #d8cdd12b 49deg, transparent 68deg 204deg, #d8cdd121 227deg, transparent 247deg),
+    repeating-radial-gradient(circle closest-side, #141415 0 2px, #363336 2.5px, #181719 3.5px 5px);
   border: 2px solid var(--shadow);
+}
+.lp-pressing {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--scroll-turn) * 2));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-art-stage[data-cue] .lp-pressing {
+    animation: lp-first-turn 3.8s cubic-bezier(.25,.07,.18,1);
+  }
+  .lp-art-stage[data-cue] .lp-carrier {
+    animation: lp-sleeves-arrive 1.45s cubic-bezier(.13,.7,.2,1);
+  }
+  .lp-art-stage[data-cue]:not([data-playing]) :is(.lp-pressing,.lp-carrier) {
+    animation-play-state: paused;
+  }
+  @keyframes lp-first-turn {
+    from { rotate: -315deg; }
+    to { rotate: 0deg; }
+  }
+  @keyframes lp-sleeves-arrive {
+    from { rotate: -14deg; }
+    to { rotate: 0deg; }
+  }
 }
 .lp-runout {
   position: absolute;
@@ -193,33 +216,6 @@ body[data-surface='landing'] .lp {
   height: 100%;
   object-fit: cover;
 }
-.lp-art-meta {
-  position: absolute;
-  bottom: 12px;
-  inset-inline: 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.lp-feature-link {
-  display: grid;
-  gap: 2px;
-  min-height: 44px;
-  align-content: center;
-  padding: 2px 0;
-}
-.lp-feature-link strong {
-  font: 750 19px/1.08 var(--display);
-  letter-spacing: -0.035em;
-}
-.lp-feature-link small {
-  font-size: 14px;
-  color: var(--muted);
-}
-.lp-feature-link:hover strong {
-  color: var(--pink);
-}
 .lp-program {
   padding: clamp(30px, 5vw, 74px) max(28px, calc((100% - 1240px) / 2));
   border-bottom: 1px solid var(--rule);
@@ -281,28 +277,11 @@ body[data-surface='landing'] .lp {
   line-height: 1.3;
 }
 .lp-host {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: stretch;
+  padding: clamp(35px, 6vw, 86px) max(28px, calc((100% - 1240px) / 2));
   color: var(--ink);
   background-color: var(--band);
 }
-.lp-host > div:first-child {
-  min-height: 340px;
-  position: relative;
-}
-.lp-host img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.lp-host-copy {
-  align-self: center;
-  padding: clamp(35px, 6vw, 86px);
-}
-.lp-host-copy p {
+.lp-host p {
   margin: 18px 0 23px;
 }
 @media (max-width: 850px) {
@@ -344,11 +323,7 @@ body[data-surface='landing'] .lp {
   }
   .lp-art-stage {
     margin: 12px 0 0;
-    padding-bottom: 61px;
-  }
-  .lp-art-meta {
-    inset-inline: 20px;
-    bottom: 7px;
+    padding-bottom: 10px;
   }
   .lp-machine {
     width: min(84%, 405px);
@@ -378,12 +353,6 @@ body[data-surface='landing'] .lp {
     font-size: 13px;
   }
   .lp-host {
-    grid-template-columns: 1fr;
-  }
-  .lp-host > div:first-child {
-    min-height: 175px;
-  }
-  .lp-host-copy {
     padding: 28px 20px 34px;
   }
   .lp-host h2 {
@@ -394,23 +363,5 @@ body[data-surface='landing'] .lp {
   .lp-sleeve,
   .lp-table {
     transform: none !important;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .lp-host img {
-      animation: lp-print-reveal 1s linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-    @keyframes lp-print-reveal {
-      from {
-        clip-path: inset(0 7% 0 0);
-      }
-      to {
-        clip-path: inset(0);
-      }
-    }
   }
 }

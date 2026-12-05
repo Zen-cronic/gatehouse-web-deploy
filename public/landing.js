@@ -4,7 +4,7 @@ import { h, localId } from './workspace-ui.js';
 const discover = '/?look=poster#/';
 const artFiles = new Set(catalog.map((item) => item.art));
 const photo = (art, extra = '') =>
-  artFiles.has(art) || art === 'door'
+  artFiles.has(art)
     ? '<img src="/posters/' + art + '.webp" alt="" ' + extra + '>'
     : '';
 function eventTime(event) {
@@ -45,8 +45,8 @@ const posters = [
 function artwork() {
   return (
     '<div class="lp-machine" aria-hidden="true"><div class="lp-table"><div class="lp-disc">' +
-    '<div class="lp-runout"></div><div class="lp-label"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 29V13a14 14 0 0 1 28 0v16h-5V13a9 9 0 0 0-18 0v16zm8 0V13a6 6 0 0 1 12 0v16h-5V13a1 1 0 0 0-2 0v16z" fill="currentColor"/></svg>' +
-    '<i></i></div></div><div class="lp-carrier">' +
+    '<div class="lp-runout"></div><div class="lp-pressing"><div class="lp-label"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 29V13a14 14 0 0 1 28 0v16h-5V13a9 9 0 0 0-18 0v16zm8 0V13a6 6 0 0 1 12 0v16h-5V13a1 1 0 0 0-2 0v16z" fill="currentColor"/></svg>' +
+    '<i></i></div></div></div><div class="lp-carrier">' +
     posters
       .map(
         (art, index) =>
@@ -71,14 +71,12 @@ export function landingPage() {
     '<a class="lp-secondary" href="#/host">Host an event</a></div></div>' +
     '<div class="lp-art-stage">' +
     artwork() +
-    '<div class="lp-art-meta"><div data-landing-feature></div></div></div></section>' +
+    '</div></section>' +
     '<section class="lp-program" aria-labelledby="lp-events-title"><div class="lp-program-head"><h2 id="lp-events-title">Featured events</h2>' +
     '<a class="lp-secondary" href="/?look=calendar#/">Open calendar</a></div><div data-landing-events aria-live="polite"><p>Loading events…</p></div></section>' +
-    '<section class="lp-host"><div>' +
-    photo('door', 'loading="lazy"') +
-    '</div><div class="lp-host-copy">' +
+    '<section class="lp-host">' +
     '<h2>Hosting an event?</h2><p>Set the date, sell tickets and check people in when the doors open.</p>' +
-    '<a class="lp-primary" href="#/host">Open host workspace</a></div></section></div>'
+    '<a class="lp-primary" href="#/host">Open host workspace</a></section></div>'
   );
 }
 
@@ -133,10 +131,12 @@ export function enhanceLanding(main, readEvents) {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const cleanup = new AbortController();
   let frame = 0;
-  let visible = true;
+  let visible = false;
+  // A visitor who opted out at entry will not receive the introduction later.
+  if (!preference.matches) art.dataset.cue = '';
   function scrollPhase() {
     frame = 0;
-    if (!visible || preference.matches) return;
+    if (!visible || document.hidden || preference.matches) return;
     const travel = Math.min(
       Math.max(0, -hero.getBoundingClientRect().top),
       hero.offsetHeight,
@@ -144,54 +144,45 @@ export function enhanceLanding(main, readEvents) {
     art.style.setProperty('--scroll-turn', (travel * 0.065).toFixed(2) + 'deg');
   }
   function updateMotion() {
-    if (preference.matches) art.style.removeProperty('--scroll-turn');
-    else scrollPhase();
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (preference.matches) {
+      delete art.dataset.cue;
+      art.style.removeProperty('--scroll-turn');
+    }
+    art.toggleAttribute('data-playing', visible && !document.hidden && !preference.matches);
+    scrollPhase();
   }
   const observe = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     updateMotion();
   });
-  observe.observe(hero);
+  observe.observe(art.querySelector('.lp-machine'));
   const options = { signal: cleanup.signal };
   preference.addEventListener('change', updateMotion, options);
+  document.addEventListener('visibilitychange', updateMotion, options);
   window.addEventListener(
     'scroll',
     () => {
-      if (!frame && visible && !preference.matches)
+      if (!frame && visible && !document.hidden && !preference.matches)
         frame = requestAnimationFrame(scrollPhase);
     },
     { ...options, passive: true },
   );
   updateMotion();
-  const feature = main.querySelector('[data-landing-feature]');
   let expiryTimer;
   function showCurrent(events) {
     if (cleanup.signal.aborted) return;
     const active = document.activeElement;
-    const focusedFeature = feature.contains(active);
     const focusedAgenda = output.contains(active);
     const oldHref = active?.getAttribute('href');
     const scheduled = upcoming(events);
     output.innerHTML = program(scheduled);
-    const first = scheduled[0];
-    feature.innerHTML = first
-      ? '<a class="lp-feature-link" href="' +
-        h(eventLink(first)) +
-        '"><strong>' +
-        h(first.title) +
-        '</strong><small>' +
-        h(eventTime(first)) +
-        '</small></a>'
-      : '';
-    if (focusedFeature || focusedAgenda) {
+    if (focusedAgenda) {
       const next = [...output.querySelectorAll('a')].find(
         (link) => link.getAttribute('href') === oldHref,
       );
-      (
-        (focusedFeature && feature.firstElementChild) ||
-        next ||
-        output.querySelector('a')
-      )?.focus({ preventScroll: true });
+      (next || output.querySelector('a'))?.focus({ preventScroll: true });
     }
     clearTimeout(expiryTimer);
     if (scheduled.length) {
